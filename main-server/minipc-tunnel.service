@@ -1,0 +1,11 @@
+[Unit]
+Description=SSH tunnel to miniPC: IoT API (127.0.0.1:8091) and hub (127.0.0.1:18088). Not the IoT API itself; that runs on miniserver.
+[Service]
+ExecStart=/usr/bin/ssh -F /dev/null -N -T -i /home/eruin/project/minipc/minipc-ops/secrets/mini-tunnel-key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/home/eruin/project/minipc/minipc-ops/secrets/mini-known-hosts -o ExitOnForwardFailure=yes -o ServerAliveInterval=10 -o ServerAliveCountMax=3 -L 127.0.0.1:8091:127.0.0.1:8091 -L 127.0.0.1:18088:127.0.0.1:8088 eruin@192.168.0.5
+Restart=always
+RestartSec=3
+TimeoutStopSec=10
+UMask=0077
+NoNewPrivileges=true
+[Install]
+WantedBy=default.target
