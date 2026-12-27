@@ -1,0 +1,12 @@
+[Unit]
+Description=Send server and PC telemetry to miniPC
+After=network-online.target
+[Service]
+Type=exec
+ExecStart=%h/.local/bin/minipc-telemetry-push --project-dir %h/project/minipc/minipc-ops
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+[Install]
+WantedBy=default.target
